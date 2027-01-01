@@ -5,3 +5,4 @@ function average(numbers) {
   }
   return total / numbers.length;
 }
+// test
