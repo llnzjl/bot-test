@@ -8,7 +8,10 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - run: gh pr comment "$PR" --repo "$REPO" --body "Hello! I am your bot 🤖"
+      - run: |
+          gh pr diff "$PR" --repo "$REPO" > diff.txt
+          echo "I read your changes. Lines in the diff: $(wc -l < diff.txt)" > comment.txt
+          gh pr comment "$PR" --repo "$REPO" --body-file comment.txt
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
